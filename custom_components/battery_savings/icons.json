@@ -1,0 +1,281 @@
+{
+  "entity": {
+    "sensor": {
+      "battery_balance": {
+        "default": "mdi:scale-balance"
+      },
+      "battery_invested": {
+        "default": "mdi:cash-minus"
+      },
+      "battery_payback": {
+        "default": "mdi:calendar-check"
+      },
+      "battery_progress": {
+        "default": "mdi:percent-circle"
+      },
+      "battery_remaining": {
+        "default": "mdi:cash-clock"
+      },
+      "battery_saved": {
+        "default": "mdi:cash-plus"
+      },
+      "buy_price": {
+        "default": "mdi:cash"
+      },
+      "charged_last_month": {
+        "default": "mdi:battery-arrow-up"
+      },
+      "charged_last_year": {
+        "default": "mdi:battery-arrow-up"
+      },
+      "charged_month_to_date": {
+        "default": "mdi:battery-arrow-up"
+      },
+      "charged_today": {
+        "default": "mdi:battery-arrow-up"
+      },
+      "charged_total": {
+        "default": "mdi:battery-arrow-up"
+      },
+      "charged_year_to_date": {
+        "default": "mdi:battery-arrow-up"
+      },
+      "cost_per_stored_kwh": {
+        "default": "mdi:battery-charging-100"
+      },
+      "cycles": {
+        "default": "mdi:battery-sync-outline"
+      },
+      "discharged_last_month": {
+        "default": "mdi:battery-arrow-down"
+      },
+      "discharged_last_year": {
+        "default": "mdi:battery-arrow-down"
+      },
+      "discharged_month_to_date": {
+        "default": "mdi:battery-arrow-down"
+      },
+      "discharged_today": {
+        "default": "mdi:battery-arrow-down"
+      },
+      "discharged_total": {
+        "default": "mdi:battery-arrow-down"
+      },
+      "discharged_year_to_date": {
+        "default": "mdi:battery-arrow-down"
+      },
+      "efficiency_last_month": {
+        "default": "mdi:battery-sync"
+      },
+      "efficiency_last_year": {
+        "default": "mdi:battery-sync"
+      },
+      "efficiency_month_to_date": {
+        "default": "mdi:battery-sync"
+      },
+      "efficiency_today": {
+        "default": "mdi:battery-sync"
+      },
+      "efficiency_total": {
+        "default": "mdi:battery-sync"
+      },
+      "efficiency_year_to_date": {
+        "default": "mdi:battery-sync"
+      },
+      "loss_last_month": {
+        "default": "mdi:heat-wave"
+      },
+      "loss_last_year": {
+        "default": "mdi:heat-wave"
+      },
+      "loss_month_to_date": {
+        "default": "mdi:heat-wave"
+      },
+      "loss_today": {
+        "default": "mdi:heat-wave"
+      },
+      "loss_total": {
+        "default": "mdi:heat-wave"
+      },
+      "loss_year_to_date": {
+        "default": "mdi:heat-wave"
+      },
+      "minimum_efficiency": {
+        "default": "mdi:arrow-collapse-down"
+      },
+      "savings_last_month": {
+        "default": "mdi:piggy-bank"
+      },
+      "savings_last_year": {
+        "default": "mdi:piggy-bank"
+      },
+      "savings_month_to_date": {
+        "default": "mdi:piggy-bank"
+      },
+      "savings_today": {
+        "default": "mdi:piggy-bank"
+      },
+      "savings_total": {
+        "default": "mdi:piggy-bank"
+      },
+      "savings_year_to_date": {
+        "default": "mdi:piggy-bank"
+      },
+      "self_consumption_last_month": {
+        "default": "mdi:solar-power"
+      },
+      "self_consumption_last_year": {
+        "default": "mdi:solar-power"
+      },
+      "self_consumption_month_to_date": {
+        "default": "mdi:solar-power"
+      },
+      "self_consumption_today": {
+        "default": "mdi:solar-power"
+      },
+      "self_consumption_total": {
+        "default": "mdi:solar-power"
+      },
+      "self_consumption_without_last_month": {
+        "default": "mdi:solar-panel"
+      },
+      "self_consumption_without_last_year": {
+        "default": "mdi:solar-panel"
+      },
+      "self_consumption_without_month_to_date": {
+        "default": "mdi:solar-panel"
+      },
+      "self_consumption_without_today": {
+        "default": "mdi:solar-panel"
+      },
+      "self_consumption_without_total": {
+        "default": "mdi:solar-panel"
+      },
+      "self_consumption_without_year_to_date": {
+        "default": "mdi:solar-panel"
+      },
+      "self_consumption_year_to_date": {
+        "default": "mdi:solar-power"
+      },
+      "self_sufficiency_last_month": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "self_sufficiency_last_year": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "self_sufficiency_month_to_date": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "self_sufficiency_today": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "self_sufficiency_total": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "self_sufficiency_without_last_month": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "self_sufficiency_without_last_year": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "self_sufficiency_without_month_to_date": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "self_sufficiency_without_today": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "self_sufficiency_without_total": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "self_sufficiency_without_year_to_date": {
+        "default": "mdi:home-lightning-bolt-outline"
+      },
+      "self_sufficiency_year_to_date": {
+        "default": "mdi:home-lightning-bolt"
+      },
+      "sell_price": {
+        "default": "mdi:cash-refund"
+      },
+      "solar_balance": {
+        "default": "mdi:scale-balance"
+      },
+      "solar_invested": {
+        "default": "mdi:cash-minus"
+      },
+      "solar_payback": {
+        "default": "mdi:calendar-check"
+      },
+      "solar_progress": {
+        "default": "mdi:percent-circle"
+      },
+      "solar_remaining": {
+        "default": "mdi:cash-clock"
+      },
+      "solar_saved": {
+        "default": "mdi:cash-plus"
+      },
+      "solar_savings_last_month": {
+        "default": "mdi:solar-power-variant"
+      },
+      "solar_savings_last_year": {
+        "default": "mdi:solar-power-variant"
+      },
+      "solar_savings_month_to_date": {
+        "default": "mdi:solar-power-variant"
+      },
+      "solar_savings_today": {
+        "default": "mdi:solar-power-variant"
+      },
+      "solar_savings_total": {
+        "default": "mdi:solar-power-variant"
+      },
+      "solar_savings_year_to_date": {
+        "default": "mdi:solar-power-variant"
+      },
+      "standby_power": {
+        "default": "mdi:power-sleep"
+      },
+      "total_balance": {
+        "default": "mdi:scale-balance"
+      },
+      "total_invested": {
+        "default": "mdi:cash-minus"
+      },
+      "total_payback": {
+        "default": "mdi:calendar-check"
+      },
+      "total_progress": {
+        "default": "mdi:percent-circle"
+      },
+      "total_remaining": {
+        "default": "mdi:cash-clock"
+      },
+      "total_saved": {
+        "default": "mdi:cash-plus"
+      },
+      "total_savings_last_month": {
+        "default": "mdi:piggy-bank"
+      },
+      "total_savings_last_year": {
+        "default": "mdi:piggy-bank"
+      },
+      "total_savings_month_to_date": {
+        "default": "mdi:piggy-bank"
+      },
+      "total_savings_today": {
+        "default": "mdi:piggy-bank"
+      },
+      "total_savings_total": {
+        "default": "mdi:piggy-bank"
+      },
+      "total_savings_year_to_date": {
+        "default": "mdi:piggy-bank"
+      }
+    }
+  },
+  "services": {
+    "simulate": {
+      "service": "mdi:head-question"
+    }
+  }
+}

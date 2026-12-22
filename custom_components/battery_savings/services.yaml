@@ -1,0 +1,40 @@
+simulate:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: battery_savings
+    capacity:
+      example: 5
+      selector:
+        number:
+          min: 0
+          max: 1000
+          step: 0.1
+          mode: box
+          unit_of_measurement: kWh
+    buy_price:
+      example: 0.35
+      selector:
+        number:
+          min: -10
+          max: 1000
+          step: any
+          mode: box
+    sell_price:
+      example: 0.07
+      selector:
+        number:
+          min: -10
+          max: 1000
+          step: any
+          mode: box
+    sale_value:
+      example: 400
+      selector:
+        number:
+          min: 0
+          max: 1000000
+          step: any
+          mode: box

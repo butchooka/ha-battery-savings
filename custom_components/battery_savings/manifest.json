@@ -1,0 +1,13 @@
+{
+  "domain": "battery_savings",
+  "name": "Battery Savings",
+  "categories": ["energy.solar_batteries", "helpers.calculate_value"],
+  "codeowners": ["@butchooka"],
+  "config_flow": true,
+  "dependencies": ["energy", "lovelace", "recorder"],
+  "documentation": "https://github.com/butchooka/ha-battery-savings",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/butchooka/ha-battery-savings/issues",
+  "version": "0.1.0"
+}

@@ -1,0 +1,1428 @@
+{
+  "title": "Battery Savings",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Set up the installation",
+        "description": "Shows what a battery really brings: losses, savings, and payback. The calculation reaches back to the first common hour of the meters. The original data is never changed.\n\nFound in the energy dashboard:\n\n- Solar: {solar}\n- Grid import: {grid_import}\n- Grid export: {grid_export}",
+        "data": {
+          "title": "Name of the installation",
+          "source": "Meters of the installation",
+          "solar": "Solar production",
+          "grid_import": "Grid import",
+          "grid_export": "Grid export",
+          "price_source": "Prices",
+          "prices": "Price list"
+        },
+        "data_description": {
+          "title": "Becomes part of the entity IDs.",
+          "source": "The grid meters tell for every hour whether the battery was charged from solar surplus or from the grid.",
+          "price_source": "The energy dashboard also provides earlier prices, if it recorded costs.",
+          "prices": "The earliest price also counts for the time before it."
+        }
+      },
+      "battery": {
+        "title": "Set up the battery",
+        "description": "Meters need long-term statistics. Totals, daily meters, and power in W are equally suitable.",
+        "data": {
+          "title": "Name of the battery",
+          "topology": "Connection of the battery",
+          "meters": "Measurement",
+          "solar_input": "Solar input",
+          "charge": "Charging",
+          "discharge": "Discharging",
+          "charge_before": "Charging, earlier meter",
+          "discharge_before": "Discharging, earlier meter",
+          "power": "Power with a sign",
+          "power_sign": "Positive values mean",
+          "level": "Measuring point",
+          "inverter_efficiency": "Efficiency of the inverter",
+          "solar_after_battery": "Solar meter is behind the battery",
+          "soc": "State of charge",
+          "capacity": "Usable capacity"
+        },
+        "data_description": {
+          "topology": "For a hybrid device, charging is the AC input and discharging is the AC output.",
+          "charge": "Best measured at the connection, which is the plug or the AC input.",
+          "discharge": "Best measured at the connection, which is the plug or the AC output.",
+          "charge_before": "Optional. Provides the values before the first hour of the meter above, for example a power sensor.",
+          "discharge_before": "Optional. Provides the values before the first hour of the meter above, for example a power sensor.",
+          "level": "The connection is what counts for the savings. Values of the battery do not contain the losses of the inverter.",
+          "inverter_efficiency": "The battery sits in front of the inverter. Only what arrives behind it counts for the savings.",
+          "solar_after_battery": "The solar production then already contains the output of the battery, so it is not counted twice.",
+          "soc": "Optional. Considers what is still in the battery when calculating the loss. Needs the capacity.",
+          "capacity": "Optional. Needed for the state of charge, full cycles, and the what-if calculation."
+        }
+      },
+      "battery_preview": {
+        "title": "Check the example",
+        "description": "**{name}**, data since {since}\n\n| Meter | Source | Now | {period} |\n|---|---|---:|---:|\n{meters}\n\nWith an electricity price of {buy} and a compensation of {sell}, this results in:\n\n{results}\n\n{notes}",
+        "menu_options": {
+          "finish": "Apply",
+          "battery": "Change the details"
+        }
+      }
+    },
+    "error": {
+      "required": "Select something here.",
+      "no_statistic": "There are no long-term statistics for this. New sensors get them after about an hour.",
+      "not_energy": "Only energy or power works here, for example in kWh or W.",
+      "not_power": "Only power works here, for example in W.",
+      "not_percent": "The state of charge has to be a percentage.",
+      "capacity_required": "The state of charge needs the capacity.",
+      "same_statistic": "Charging and discharging need different meters. For a common meter, choose the measurement with a sign.",
+      "no_prices": "Enter at least one price."
+    }
+  },
+  "config_subentries": {
+    "battery": {
+      "entry_type": "Battery",
+      "initiate_flow": {
+        "user": "Add battery",
+        "reconfigure": "Change battery"
+      },
+      "step": {
+        "battery": {
+          "title": "Set up the battery",
+          "description": "Meters need long-term statistics. Totals, daily meters, and power in W are equally suitable.",
+          "data": {
+            "title": "Name of the battery",
+            "topology": "Connection of the battery",
+            "meters": "Measurement",
+            "solar_input": "Solar input",
+            "charge": "Charging",
+            "discharge": "Discharging",
+            "charge_before": "Charging, earlier meter",
+            "discharge_before": "Discharging, earlier meter",
+            "power": "Power with a sign",
+            "power_sign": "Positive values mean",
+            "level": "Measuring point",
+            "inverter_efficiency": "Efficiency of the inverter",
+            "solar_after_battery": "Solar meter is behind the battery",
+            "soc": "State of charge",
+            "capacity": "Usable capacity"
+          },
+          "data_description": {
+            "topology": "For a hybrid device, charging is the AC input and discharging is the AC output.",
+            "charge": "Best measured at the connection, which is the plug or the AC input.",
+            "discharge": "Best measured at the connection, which is the plug or the AC output.",
+            "charge_before": "Optional. Provides the values before the first hour of the meter above, for example a power sensor.",
+            "discharge_before": "Optional. Provides the values before the first hour of the meter above, for example a power sensor.",
+            "level": "The connection is what counts for the savings. Values of the battery do not contain the losses of the inverter.",
+            "inverter_efficiency": "The battery sits in front of the inverter. Only what arrives behind it counts for the savings.",
+            "solar_after_battery": "The solar production then already contains the output of the battery, so it is not counted twice.",
+            "soc": "Optional. Considers what is still in the battery when calculating the loss. Needs the capacity.",
+            "capacity": "Optional. Needed for the state of charge, full cycles, and the what-if calculation."
+          }
+        },
+        "battery_preview": {
+          "title": "Check the example",
+          "description": "**{name}**, data since {since}\n\n| Meter | Source | Now | {period} |\n|---|---|---:|---:|\n{meters}\n\nWith an electricity price of {buy} and a compensation of {sell}, this results in:\n\n{results}\n\n{notes}",
+          "menu_options": {
+            "finish": "Apply",
+            "battery": "Change the details"
+          }
+        }
+      },
+      "error": {
+        "required": "Select something here.",
+        "no_statistic": "There are no long-term statistics for this. New sensors get them after about an hour.",
+        "not_energy": "Only energy or power works here, for example in kWh or W.",
+        "not_power": "Only power works here, for example in W.",
+        "not_percent": "The state of charge has to be a percentage.",
+        "capacity_required": "The state of charge needs the capacity.",
+        "same_statistic": "Charging and discharging need different meters. For a common meter, choose the measurement with a sign."
+      }
+    },
+    "booking": {
+      "entry_type": "Booking",
+      "initiate_flow": {
+        "user": "Add booking",
+        "reconfigure": "Change booking"
+      },
+      "step": {
+        "user": {
+          "title": "Add booking",
+          "description": "Every payment for the installation counts: purchases, sales, subsidies, and running costs. A replacement is the sale of the old part and the purchase of the new one.",
+          "data": {
+            "date": "Date",
+            "kind": "Kind",
+            "component": "Component",
+            "amount": "Amount",
+            "size": "Size",
+            "note": "Note",
+            "replaces": "Earlier part"
+          },
+          "data_description": {
+            "amount": "Always positive. The kind decides whether it adds to the investment or reduces it.",
+            "size": "Solar panels in kWp, batteries in usable kWh. The forecast uses it to consider an extension.",
+            "note": "Is shown in the list of bookings.",
+            "replaces": "The part which is replaced, sold, or disposed of."
+          }
+        },
+        "reconfigure": {
+          "title": "Change booking",
+          "description": "Every payment for the installation counts: purchases, sales, subsidies, and running costs. A replacement is the sale of the old part and the purchase of the new one.",
+          "data": {
+            "date": "Date",
+            "kind": "Kind",
+            "component": "Component",
+            "amount": "Amount",
+            "size": "Size",
+            "note": "Note",
+            "replaces": "Earlier part"
+          },
+          "data_description": {
+            "amount": "Always positive. The kind decides whether it adds to the investment or reduces it.",
+            "size": "Solar panels in kWp, batteries in usable kWh. The forecast uses it to consider an extension.",
+            "note": "Is shown in the list of bookings.",
+            "replaces": "The part which is replaced, sold, or disposed of."
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Battery Savings",
+        "menu_options": {
+          "settings": "Meters, prices, and sensors",
+          "view": "Add a view to a dashboard",
+          "energy_dashboard": "Replace the meters in the energy dashboard"
+        },
+        "menu_option_descriptions": {
+          "settings": "Change the sources, and choose which sensors exist",
+          "view": "Ready-made view with native cards",
+          "energy_dashboard": "Shows the values at the connection there, also for the past"
+        }
+      },
+      "settings": {
+        "title": "Meters, prices, and sensors",
+        "description": "Found in the energy dashboard:\n\n- Solar: {solar}\n- Grid import: {grid_import}\n- Grid export: {grid_export}",
+        "data": {
+          "source": "Meters of the installation",
+          "solar": "Solar production",
+          "grid_import": "Grid import",
+          "grid_export": "Grid export",
+          "price_source": "Prices",
+          "prices": "Price list",
+          "periods": "Periods",
+          "groups": "Sensors for the whole installation"
+        },
+        "data_description": {
+          "source": "The grid meters tell for every hour whether the battery was charged from solar surplus or from the grid.",
+          "price_source": "The energy dashboard also provides earlier prices, if it recorded costs.",
+          "prices": "The earliest price also counts for the time before it.",
+          "periods": "Every period has sensors of its own. Those which are not selected any more are removed.",
+          "groups": "They need meters for solar, grid import, and grid export."
+        }
+      },
+      "view": {
+        "title": "Add a view",
+        "description": "Appends a view with native cards to the selected dashboard. Existing views are not changed.",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "energy_dashboard": {
+        "title": "Replace the meters in the energy dashboard",
+        "description": "Which battery should be used in the energy dashboard?",
+        "data": {
+          "battery": "Battery"
+        }
+      },
+      "energy_dashboard_meters": {
+        "title": "Replace the meters in the energy dashboard",
+        "description": "The energy dashboard can show the values of **{name}** instead of the current meters, also for the past. The solar production stays the same. The consumption of the house only changes by the difference between the measuring points.\n\nThe current meters are remembered and can be put back here.",
+        "data": {
+          "choice": "Meters"
+        }
+      }
+    },
+    "abort": {
+      "not_loaded": "The installation is not loaded yet. Try again later.",
+      "view_added": "The view was added: [Open the view]({path})",
+      "no_dashboard": "No suitable dashboard was found. Create a new one in **Settings → Dashboards** and try again.",
+      "no_dashboard_battery": "The energy dashboard has no battery whose meters could be replaced. When adding a battery there, the statistics of this integration can be selected.",
+      "already_used": "The energy dashboard already uses the values of this battery.",
+      "nothing_changed": "The energy dashboard was not changed.",
+      "dashboard_updated": "The energy dashboard now uses the selected meters."
+    },
+    "error": {
+      "no_statistic": "There are no long-term statistics for this. New sensors get them after about an hour.",
+      "not_energy": "Only energy or power works here, for example in kWh or W.",
+      "no_prices": "Enter at least one price."
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "energy_dashboard": "From the energy dashboard",
+        "manual": "Select them here"
+      }
+    },
+    "price_source": {
+      "options": {
+        "energy_dashboard": "From the energy dashboard",
+        "list": "Own price list"
+      }
+    },
+    "prices": {
+      "fields": {
+        "from": {
+          "name": "Valid from"
+        },
+        "import": {
+          "name": "Electricity price"
+        },
+        "export": {
+          "name": "Compensation"
+        }
+      }
+    },
+    "period": {
+      "options": {
+        "total": "Total",
+        "today": "Today",
+        "month_to_date": "This month",
+        "last_month": "Last month",
+        "year_to_date": "This year",
+        "last_year": "Last year"
+      }
+    },
+    "group": {
+      "options": {
+        "solar": "Savings of the installation, and the part of the solar panels",
+        "ratios": "Self-sufficiency and self-consumption, with and without battery"
+      }
+    },
+    "topology": {
+      "options": {
+        "ac": "AC-coupled, for example at a socket",
+        "dc": "DC-coupled, between the solar panels and the inverter",
+        "hybrid": "Hybrid device with its own solar input"
+      }
+    },
+    "meters": {
+      "options": {
+        "separate": "Separate for charging and discharging",
+        "signed": "One power which changes its sign"
+      }
+    },
+    "power_sign": {
+      "options": {
+        "charging": "Charging",
+        "discharging": "Discharging"
+      }
+    },
+    "level": {
+      "options": {
+        "connection": "Connection, with the losses of the inverter",
+        "battery": "Battery, without inverter losses"
+      }
+    },
+    "measured": {
+      "options": {
+        "connection": "Values at the connection",
+        "battery": "Values of the battery, without inverter losses"
+      }
+    },
+    "kind": {
+      "options": {
+        "purchase": "Purchase",
+        "sale": "Sale",
+        "subsidy": "Subsidy",
+        "maintenance": "Maintenance",
+        "repair": "Repair",
+        "disposal": "Disposal",
+        "earlier_savings": "Savings before the first data"
+      }
+    },
+    "component": {
+      "options": {
+        "panel": "Solar panel",
+        "inverter": "Inverter",
+        "solar_accessory": "Solar accessory",
+        "battery": "Battery",
+        "battery_accessory": "Battery accessory"
+      }
+    },
+    "dashboard_choice": {
+      "options": {
+        "keep": "Change nothing",
+        "replace": "Replace: [charge] and [discharge]",
+        "restore": "Put back: [charge] and [discharge]"
+      }
+    },
+    "statistic": {
+      "options": {
+        "charged": "Charged",
+        "discharged": "Discharged",
+        "loss": "Loss",
+        "efficiency": "Efficiency",
+        "savings": "Savings"
+      }
+    },
+    "example": {
+      "options": {
+        "last_month": "Last month",
+        "last_30_days": "Last 30 days",
+        "total": "Total"
+      }
+    },
+    "meter": {
+      "options": {
+        "charge": "Charging",
+        "charge_before": "Charging, earlier",
+        "discharge": "Discharging",
+        "discharge_before": "Discharging, earlier",
+        "power": "Charging and discharging",
+        "solar_input": "Solar input",
+        "soc": "State of charge"
+      }
+    },
+    "meter_kind": {
+      "options": {
+        "energy": "meter",
+        "power": "power",
+        "level": "measurement"
+      }
+    },
+    "note": {
+      "options": {
+        "fine": "The values are plausible.",
+        "no_data": "The meters have no common data for this period.",
+        "swapped": "**More comes out than goes in.** Charging and discharging may be swapped, or a meter measures something else.",
+        "too_good": "**The efficiency is very high for values at the connection.** They may be values of the battery, which do not contain the losses of the inverter.",
+        "battery_level": "**Values of the battery do not contain inverter losses.** The real savings are lower. If there are meters at the connection, select those.",
+        "no_grid": "Meters for solar, grid import, or grid export are missing. The calculation therefore assumes that only solar surplus is charged, and that everything is used in the house.",
+        "no_price": "The energy dashboard has no electricity price. Without it, there are no amounts of money."
+      }
+    },
+    "default_name": {
+      "options": {
+        "installation": "Solar installation",
+        "battery": "Battery"
+      }
+    },
+    "view": {
+      "options": {
+        "history": "History",
+        "energy_per_month": "Energy per month",
+        "savings_per_month": "Savings per month",
+        "cycles": "Full cycles",
+        "progress": "Progress",
+        "self_sufficiency": "Self-sufficiency",
+        "self_consumption": "Self-consumption",
+        "with_battery": "With battery",
+        "without_battery": "No battery"
+      }
+    },
+    "scope": {
+      "options": {
+        "total": "Payback",
+        "solar": "Payback of the solar panels",
+        "battery": "Payback of the battery"
+      }
+    },
+    "investment": {
+      "options": {
+        "payback": "Date",
+        "invested": "Investment",
+        "saved": "Saved",
+        "remaining": "Remaining",
+        "balance": "Balance"
+      }
+    }
+  },
+  "services": {
+    "simulate": {
+      "name": "What if",
+      "description": "Calculates the last year again, with another capacity or other prices.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Installation",
+          "description": "Installation to calculate."
+        },
+        "capacity": {
+          "name": "Capacity",
+          "description": "Usable capacity of all batteries together. It stays the same if left empty."
+        },
+        "buy_price": {
+          "name": "Electricity price",
+          "description": "Price per kWh. The real prices are used if left empty."
+        },
+        "sell_price": {
+          "name": "Compensation",
+          "description": "Compensation per kWh. The real compensation is used if left empty."
+        },
+        "sale_value": {
+          "name": "Sale price",
+          "description": "Shows what would be left after selling all batteries today. Needs the purchase as a booking."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "recorder_not_ready": {
+      "message": "The recorder is updating its database. The setup continues afterwards."
+    },
+    "source_missing": {
+      "message": "No long-term statistics found for: {statistic_ids}"
+    },
+    "price_unavailable": {
+      "message": "The price {entity_id} is not available, and there are no earlier prices."
+    },
+    "entry_not_loaded": {
+      "message": "This installation is not loaded."
+    },
+    "simulation_needs_meters": {
+      "message": "This needs meters for solar, grid import, and grid export, an electricity price, and data of a battery."
+    },
+    "simulation_needs_capacity": {
+      "message": "This needs the capacity of every battery."
+    },
+    "sale_needs_purchase": {
+      "message": "This needs the purchase of the battery as a booking."
+    }
+  },
+  "issues": {
+    "source_missing": {
+      "title": "Meters of {name} are missing",
+      "description": "There are no long-term statistics any more for: `{statistic_ids}`\n\nAfter replacing a device, open the integration and select the new meters of **{name}**. The old meter can stay as the earlier meter as long as its statistics exist."
+    },
+    "implausible_values": {
+      "title": "{name} delivers more than it was charged with",
+      "description": "In total, {charged} kWh were charged, but {discharged} kWh were discharged. That is not possible.\n\nCharging and discharging may be swapped, or a meter measures something else. Open the integration and check the meters of **{name}**."
+    },
+    "efficiency_drop": {
+      "title": "The efficiency of {name} has dropped",
+      "description": "It was {efficiency} % in the last 30 days, and {average} % on average.\n\nPossible reasons are cold weather, a defect, or a meter which misses something."
+    },
+    "not_worthwhile": {
+      "title": "{name} currently costs money",
+      "description": "In the last 30 days, the battery cost {cost} more than it saved, with an efficiency of {efficiency} %.\n\nThis mostly happens in winter: there is little surplus, but the device keeps using power. It can make sense to switch the battery off, if the manufacturer allows that."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_balance": {
+        "name": "Balance, battery"
+      },
+      "battery_invested": {
+        "name": "Net investment, battery"
+      },
+      "battery_payback": {
+        "name": "Payback date, battery",
+        "state_attributes": {
+          "measured_months": {
+            "name": "Measured months"
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "paid_back": "Already paid back",
+              "not_enough_data": "Not enough data yet",
+              "no_savings": "No savings",
+              "too_long": "More than 40 years"
+            }
+          }
+        }
+      },
+      "battery_progress": {
+        "name": "Payback progress, battery"
+      },
+      "battery_remaining": {
+        "name": "Remaining amount, battery"
+      },
+      "battery_saved": {
+        "name": "Saved so far, battery"
+      },
+      "buy_price": {
+        "name": "Electricity price"
+      },
+      "charged_last_month": {
+        "name": "Charged last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "charged_last_year": {
+        "name": "Charged last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "charged_month_to_date": {
+        "name": "Charged this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "charged_today": {
+        "name": "Charged today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "charged_total": {
+        "name": "Charged total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "charged_year_to_date": {
+        "name": "Charged this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "cost_per_stored_kwh": {
+        "name": "Cost per stored kWh"
+      },
+      "cycles": {
+        "name": "Full cycles",
+        "unit_of_measurement": "cycles"
+      },
+      "discharged_last_month": {
+        "name": "Discharged last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "discharged_last_year": {
+        "name": "Discharged last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "discharged_month_to_date": {
+        "name": "Discharged this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "discharged_today": {
+        "name": "Discharged today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "discharged_total": {
+        "name": "Discharged total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "discharged_year_to_date": {
+        "name": "Discharged this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "efficiency_last_month": {
+        "name": "Efficiency last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "efficiency_last_year": {
+        "name": "Efficiency last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "efficiency_month_to_date": {
+        "name": "Efficiency this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "efficiency_today": {
+        "name": "Efficiency today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "efficiency_total": {
+        "name": "Efficiency total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "months": {
+            "name": "Months"
+          }
+        }
+      },
+      "efficiency_year_to_date": {
+        "name": "Efficiency this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "loss_last_month": {
+        "name": "Loss last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "stored_change": {
+            "name": "Change of the stored energy"
+          },
+          "includes_inverter_losses": {
+            "name": "Includes inverter losses"
+          }
+        }
+      },
+      "loss_last_year": {
+        "name": "Loss last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "stored_change": {
+            "name": "Change of the stored energy"
+          },
+          "includes_inverter_losses": {
+            "name": "Includes inverter losses"
+          }
+        }
+      },
+      "loss_month_to_date": {
+        "name": "Loss this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "stored_change": {
+            "name": "Change of the stored energy"
+          },
+          "includes_inverter_losses": {
+            "name": "Includes inverter losses"
+          }
+        }
+      },
+      "loss_today": {
+        "name": "Loss today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "stored_change": {
+            "name": "Change of the stored energy"
+          },
+          "includes_inverter_losses": {
+            "name": "Includes inverter losses"
+          }
+        }
+      },
+      "loss_total": {
+        "name": "Loss total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "stored_change": {
+            "name": "Change of the stored energy"
+          },
+          "includes_inverter_losses": {
+            "name": "Includes inverter losses"
+          }
+        }
+      },
+      "loss_year_to_date": {
+        "name": "Loss this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "stored_change": {
+            "name": "Change of the stored energy"
+          },
+          "includes_inverter_losses": {
+            "name": "Includes inverter losses"
+          }
+        }
+      },
+      "minimum_efficiency": {
+        "name": "Minimum efficiency to save money"
+      },
+      "savings_last_month": {
+        "name": "Savings last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "charged_from_grid": {
+            "name": "Charged from the grid"
+          },
+          "discharged_to_grid": {
+            "name": "Discharged to the grid"
+          }
+        }
+      },
+      "savings_last_year": {
+        "name": "Savings last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "charged_from_grid": {
+            "name": "Charged from the grid"
+          },
+          "discharged_to_grid": {
+            "name": "Discharged to the grid"
+          }
+        }
+      },
+      "savings_month_to_date": {
+        "name": "Savings this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "charged_from_grid": {
+            "name": "Charged from the grid"
+          },
+          "discharged_to_grid": {
+            "name": "Discharged to the grid"
+          }
+        }
+      },
+      "savings_today": {
+        "name": "Savings today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "charged_from_grid": {
+            "name": "Charged from the grid"
+          },
+          "discharged_to_grid": {
+            "name": "Discharged to the grid"
+          }
+        }
+      },
+      "savings_total": {
+        "name": "Savings total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "charged_from_grid": {
+            "name": "Charged from the grid"
+          },
+          "discharged_to_grid": {
+            "name": "Discharged to the grid"
+          }
+        }
+      },
+      "savings_year_to_date": {
+        "name": "Savings this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          },
+          "charged_from_grid": {
+            "name": "Charged from the grid"
+          },
+          "discharged_to_grid": {
+            "name": "Discharged to the grid"
+          }
+        }
+      },
+      "self_consumption_last_month": {
+        "name": "Self-consumption last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_last_year": {
+        "name": "Self-consumption last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_month_to_date": {
+        "name": "Self-consumption this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_today": {
+        "name": "Self-consumption today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_total": {
+        "name": "Self-consumption total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_without_last_month": {
+        "name": "Self-consumption without battery last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_without_last_year": {
+        "name": "Self-consumption without battery last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_without_month_to_date": {
+        "name": "Self-consumption without battery this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_without_today": {
+        "name": "Self-consumption without battery today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_without_total": {
+        "name": "Self-consumption without battery total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_without_year_to_date": {
+        "name": "Self-consumption without battery this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_consumption_year_to_date": {
+        "name": "Self-consumption this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_last_month": {
+        "name": "Self-sufficiency last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_last_year": {
+        "name": "Self-sufficiency last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_month_to_date": {
+        "name": "Self-sufficiency this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_today": {
+        "name": "Self-sufficiency today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_total": {
+        "name": "Self-sufficiency total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_without_last_month": {
+        "name": "Self-sufficiency without battery last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_without_last_year": {
+        "name": "Self-sufficiency without battery last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_without_month_to_date": {
+        "name": "Self-sufficiency without battery this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_without_today": {
+        "name": "Self-sufficiency without battery today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_without_total": {
+        "name": "Self-sufficiency without battery total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_without_year_to_date": {
+        "name": "Self-sufficiency without battery this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "self_sufficiency_year_to_date": {
+        "name": "Self-sufficiency this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "sell_price": {
+        "name": "Compensation"
+      },
+      "solar_balance": {
+        "name": "Balance, solar"
+      },
+      "solar_invested": {
+        "name": "Net investment, solar"
+      },
+      "solar_payback": {
+        "name": "Payback date, solar",
+        "state_attributes": {
+          "measured_months": {
+            "name": "Measured months"
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "paid_back": "Already paid back",
+              "not_enough_data": "Not enough data yet",
+              "no_savings": "No savings",
+              "too_long": "More than 40 years"
+            }
+          }
+        }
+      },
+      "solar_progress": {
+        "name": "Payback progress, solar"
+      },
+      "solar_remaining": {
+        "name": "Remaining amount, solar"
+      },
+      "solar_saved": {
+        "name": "Saved so far, solar"
+      },
+      "solar_savings_last_month": {
+        "name": "Solar savings last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "solar_savings_last_year": {
+        "name": "Solar savings last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "solar_savings_month_to_date": {
+        "name": "Solar savings this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "solar_savings_today": {
+        "name": "Solar savings today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "solar_savings_total": {
+        "name": "Solar savings total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "solar_savings_year_to_date": {
+        "name": "Solar savings this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "standby_power": {
+        "name": "Standby power"
+      },
+      "total_balance": {
+        "name": "Balance"
+      },
+      "total_invested": {
+        "name": "Net investment"
+      },
+      "total_payback": {
+        "name": "Payback date",
+        "state_attributes": {
+          "measured_months": {
+            "name": "Measured months"
+          },
+          "reason": {
+            "name": "Reason",
+            "state": {
+              "paid_back": "Already paid back",
+              "not_enough_data": "Not enough data yet",
+              "no_savings": "No savings",
+              "too_long": "More than 40 years"
+            }
+          }
+        }
+      },
+      "total_progress": {
+        "name": "Payback progress"
+      },
+      "total_remaining": {
+        "name": "Remaining amount"
+      },
+      "total_saved": {
+        "name": "Saved so far"
+      },
+      "total_savings_last_month": {
+        "name": "Savings last month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "total_savings_last_year": {
+        "name": "Savings last year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "total_savings_month_to_date": {
+        "name": "Savings this month",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "total_savings_today": {
+        "name": "Savings today",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "total_savings_total": {
+        "name": "Savings total",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      },
+      "total_savings_year_to_date": {
+        "name": "Savings this year",
+        "state_attributes": {
+          "data_since": {
+            "name": "Data since"
+          },
+          "data_complete": {
+            "name": "Period complete"
+          }
+        }
+      }
+    }
+  }
+}

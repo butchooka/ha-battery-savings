@@ -1,0 +1,1428 @@
+{
+  "title": "Akku-Ersparnis",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Anlage einrichten",
+        "description": "Zeigt, was ein Akku wirklich bringt: Verluste, Ersparnis und Amortisation. Gerechnet wird rückwirkend ab der ersten gemeinsamen Stunde der Zähler. Die Originaldaten bleiben unverändert.\n\nIm Energie-Dashboard gefunden:\n\n- Solar: {solar}\n- Netzbezug: {grid_import}\n- Einspeisung: {grid_export}",
+        "data": {
+          "title": "Name der Anlage",
+          "source": "Zähler der Anlage",
+          "solar": "Solarertrag",
+          "grid_import": "Netzbezug",
+          "grid_export": "Einspeisung",
+          "price_source": "Preise",
+          "prices": "Preisliste"
+        },
+        "data_description": {
+          "title": "Wird Teil der Entitäts-IDs.",
+          "source": "Mit den Netzzählern ist für jede Stunde bekannt, ob der Akku aus Solarüberschuss oder aus dem Netz geladen wurde.",
+          "price_source": "Aus dem Energie-Dashboard kommen auch frühere Preise, wenn dort Kosten aufgezeichnet wurden.",
+          "prices": "Der früheste Preis gilt auch für die Zeit davor."
+        }
+      },
+      "battery": {
+        "title": "Akku einrichten",
+        "description": "Zähler brauchen eine Langzeitstatistik. Gesamtzähler, Tageszähler und Leistung in W sind gleich gut geeignet.",
+        "data": {
+          "title": "Name des Akkus",
+          "topology": "Anschluss des Akkus",
+          "meters": "Messung",
+          "solar_input": "Solareingang",
+          "charge": "Laden",
+          "discharge": "Entladen",
+          "charge_before": "Laden, früherer Zähler",
+          "discharge_before": "Entladen, früherer Zähler",
+          "power": "Leistung mit Vorzeichen",
+          "power_sign": "Positive Werte bedeuten",
+          "level": "Messpunkt",
+          "inverter_efficiency": "Wirkungsgrad des Wechselrichters",
+          "solar_after_battery": "Solarzähler misst hinter dem Akku",
+          "soc": "Ladezustand",
+          "capacity": "Nutzbare Kapazität"
+        },
+        "data_description": {
+          "topology": "Bei einem Hybridgerät ist Laden der AC-Eingang und Entladen der AC-Ausgang.",
+          "charge": "Am besten am Anschluss gemessen, also an der Steckdose oder am AC-Eingang.",
+          "discharge": "Am besten am Anschluss gemessen, also an der Steckdose oder am AC-Ausgang.",
+          "charge_before": "Optional. Liefert die Werte vor der ersten Stunde des Zählers oben, zum Beispiel ein Leistungssensor.",
+          "discharge_before": "Optional. Liefert die Werte vor der ersten Stunde des Zählers oben, zum Beispiel ein Leistungssensor.",
+          "level": "Für die Ersparnis zählt der Anschluss. Batteriewerte enthalten die Verluste des Wechselrichters nicht.",
+          "inverter_efficiency": "Der Akku sitzt vor dem Wechselrichter. Für die Ersparnis zählt nur, was dahinter ankommt.",
+          "solar_after_battery": "Der Solarertrag enthält die Abgabe des Akkus dann bereits, sie wird nicht doppelt gezählt.",
+          "soc": "Optional. Berücksichtigt beim Verlust, was noch im Akku ist. Braucht die Kapazität.",
+          "capacity": "Optional. Wird für Ladezustand, Vollzyklen und die Was-wäre-wenn-Rechnung gebraucht."
+        }
+      },
+      "battery_preview": {
+        "title": "Beispielrechnung prüfen",
+        "description": "**{name}**, Daten seit {since}\n\n| Zähler | Quelle | Jetzt | {period} |\n|---|---|---:|---:|\n{meters}\n\nDaraus ergibt sich bei einem Strompreis von {buy} und einer Vergütung von {sell}:\n\n{results}\n\n{notes}",
+        "menu_options": {
+          "finish": "Übernehmen",
+          "battery": "Angaben ändern"
+        }
+      }
+    },
+    "error": {
+      "required": "Hier fehlt eine Auswahl.",
+      "no_statistic": "Dafür gibt es keine Langzeitstatistik. Neue Sensoren bekommen sie nach etwa einer Stunde.",
+      "not_energy": "Hier passt nur Energie oder Leistung, zum Beispiel in kWh oder W.",
+      "not_power": "Hier passt nur eine Leistung, zum Beispiel in W.",
+      "not_percent": "Der Ladezustand muss ein Wert in Prozent sein.",
+      "capacity_required": "Für den Ladezustand wird die Kapazität gebraucht.",
+      "same_statistic": "Laden und Entladen brauchen verschiedene Zähler. Für einen gemeinsamen Zähler die Messung mit Vorzeichen wählen.",
+      "no_prices": "Mindestens einen Preis eintragen."
+    }
+  },
+  "config_subentries": {
+    "battery": {
+      "entry_type": "Akku",
+      "initiate_flow": {
+        "user": "Akku hinzufügen",
+        "reconfigure": "Akku ändern"
+      },
+      "step": {
+        "battery": {
+          "title": "Akku einrichten",
+          "description": "Zähler brauchen eine Langzeitstatistik. Gesamtzähler, Tageszähler und Leistung in W sind gleich gut geeignet.",
+          "data": {
+            "title": "Name des Akkus",
+            "topology": "Anschluss des Akkus",
+            "meters": "Messung",
+            "solar_input": "Solareingang",
+            "charge": "Laden",
+            "discharge": "Entladen",
+            "charge_before": "Laden, früherer Zähler",
+            "discharge_before": "Entladen, früherer Zähler",
+            "power": "Leistung mit Vorzeichen",
+            "power_sign": "Positive Werte bedeuten",
+            "level": "Messpunkt",
+            "inverter_efficiency": "Wirkungsgrad des Wechselrichters",
+            "solar_after_battery": "Solarzähler misst hinter dem Akku",
+            "soc": "Ladezustand",
+            "capacity": "Nutzbare Kapazität"
+          },
+          "data_description": {
+            "topology": "Bei einem Hybridgerät ist Laden der AC-Eingang und Entladen der AC-Ausgang.",
+            "charge": "Am besten am Anschluss gemessen, also an der Steckdose oder am AC-Eingang.",
+            "discharge": "Am besten am Anschluss gemessen, also an der Steckdose oder am AC-Ausgang.",
+            "charge_before": "Optional. Liefert die Werte vor der ersten Stunde des Zählers oben, zum Beispiel ein Leistungssensor.",
+            "discharge_before": "Optional. Liefert die Werte vor der ersten Stunde des Zählers oben, zum Beispiel ein Leistungssensor.",
+            "level": "Für die Ersparnis zählt der Anschluss. Batteriewerte enthalten die Verluste des Wechselrichters nicht.",
+            "inverter_efficiency": "Der Akku sitzt vor dem Wechselrichter. Für die Ersparnis zählt nur, was dahinter ankommt.",
+            "solar_after_battery": "Der Solarertrag enthält die Abgabe des Akkus dann bereits, sie wird nicht doppelt gezählt.",
+            "soc": "Optional. Berücksichtigt beim Verlust, was noch im Akku ist. Braucht die Kapazität.",
+            "capacity": "Optional. Wird für Ladezustand, Vollzyklen und die Was-wäre-wenn-Rechnung gebraucht."
+          }
+        },
+        "battery_preview": {
+          "title": "Beispielrechnung prüfen",
+          "description": "**{name}**, Daten seit {since}\n\n| Zähler | Quelle | Jetzt | {period} |\n|---|---|---:|---:|\n{meters}\n\nDaraus ergibt sich bei einem Strompreis von {buy} und einer Vergütung von {sell}:\n\n{results}\n\n{notes}",
+          "menu_options": {
+            "finish": "Übernehmen",
+            "battery": "Angaben ändern"
+          }
+        }
+      },
+      "error": {
+        "required": "Hier fehlt eine Auswahl.",
+        "no_statistic": "Dafür gibt es keine Langzeitstatistik. Neue Sensoren bekommen sie nach etwa einer Stunde.",
+        "not_energy": "Hier passt nur Energie oder Leistung, zum Beispiel in kWh oder W.",
+        "not_power": "Hier passt nur eine Leistung, zum Beispiel in W.",
+        "not_percent": "Der Ladezustand muss ein Wert in Prozent sein.",
+        "capacity_required": "Für den Ladezustand wird die Kapazität gebraucht.",
+        "same_statistic": "Laden und Entladen brauchen verschiedene Zähler. Für einen gemeinsamen Zähler die Messung mit Vorzeichen wählen."
+      }
+    },
+    "booking": {
+      "entry_type": "Buchung",
+      "initiate_flow": {
+        "user": "Buchung hinzufügen",
+        "reconfigure": "Buchung ändern"
+      },
+      "step": {
+        "user": {
+          "title": "Buchung hinzufügen",
+          "description": "Jede Zahlung für die Anlage zählt: Kauf, Verkauf, Förderung und laufende Kosten. Ein Tausch besteht aus dem Verkauf des alten und dem Kauf des neuen Teils.",
+          "data": {
+            "date": "Datum",
+            "kind": "Art",
+            "component": "Komponente",
+            "amount": "Betrag",
+            "size": "Größe",
+            "note": "Notiz",
+            "replaces": "Früheres Teil"
+          },
+          "data_description": {
+            "amount": "Immer positiv. Die Art entscheidet, ob er die Investition erhöht oder senkt.",
+            "size": "Solarmodule in kWp, Akkus in nutzbaren kWh. Damit berücksichtigt die Prognose einen Ausbau.",
+            "note": "Erscheint in der Liste der Buchungen.",
+            "replaces": "Das Teil, das ersetzt, verkauft oder entsorgt wird."
+          }
+        },
+        "reconfigure": {
+          "title": "Buchung ändern",
+          "description": "Jede Zahlung für die Anlage zählt: Kauf, Verkauf, Förderung und laufende Kosten. Ein Tausch besteht aus dem Verkauf des alten und dem Kauf des neuen Teils.",
+          "data": {
+            "date": "Datum",
+            "kind": "Art",
+            "component": "Komponente",
+            "amount": "Betrag",
+            "size": "Größe",
+            "note": "Notiz",
+            "replaces": "Früheres Teil"
+          },
+          "data_description": {
+            "amount": "Immer positiv. Die Art entscheidet, ob er die Investition erhöht oder senkt.",
+            "size": "Solarmodule in kWp, Akkus in nutzbaren kWh. Damit berücksichtigt die Prognose einen Ausbau.",
+            "note": "Erscheint in der Liste der Buchungen.",
+            "replaces": "Das Teil, das ersetzt, verkauft oder entsorgt wird."
+          }
+        }
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Akku-Ersparnis",
+        "menu_options": {
+          "settings": "Zähler, Preise und Sensoren",
+          "view": "Ansicht zu einem Dashboard hinzufügen",
+          "energy_dashboard": "Zähler im Energie-Dashboard ersetzen"
+        },
+        "menu_option_descriptions": {
+          "settings": "Quellen ändern und auswählen, welche Sensoren es gibt",
+          "view": "Fertige Ansicht aus nativen Karten",
+          "energy_dashboard": "Zeigt dort die Werte am Anschluss, auch rückwirkend"
+        }
+      },
+      "settings": {
+        "title": "Zähler, Preise und Sensoren",
+        "description": "Im Energie-Dashboard gefunden:\n\n- Solar: {solar}\n- Netzbezug: {grid_import}\n- Einspeisung: {grid_export}",
+        "data": {
+          "source": "Zähler der Anlage",
+          "solar": "Solarertrag",
+          "grid_import": "Netzbezug",
+          "grid_export": "Einspeisung",
+          "price_source": "Preise",
+          "prices": "Preisliste",
+          "periods": "Zeiträume",
+          "groups": "Sensoren für die ganze Anlage"
+        },
+        "data_description": {
+          "source": "Mit den Netzzählern ist für jede Stunde bekannt, ob der Akku aus Solarüberschuss oder aus dem Netz geladen wurde.",
+          "price_source": "Aus dem Energie-Dashboard kommen auch frühere Preise, wenn dort Kosten aufgezeichnet wurden.",
+          "prices": "Der früheste Preis gilt auch für die Zeit davor.",
+          "periods": "Jeder Zeitraum ergibt eigene Sensoren. Nicht mehr ausgewählte werden entfernt.",
+          "groups": "Brauchen Zähler für Solar, Netzbezug und Einspeisung."
+        }
+      },
+      "view": {
+        "title": "Ansicht hinzufügen",
+        "description": "Hängt eine Ansicht aus nativen Karten an das ausgewählte Dashboard an. Vorhandene Ansichten bleiben unverändert.",
+        "data": {
+          "dashboard": "Dashboard"
+        }
+      },
+      "energy_dashboard": {
+        "title": "Zähler im Energie-Dashboard ersetzen",
+        "description": "Welcher Akku soll im Energie-Dashboard verwendet werden?",
+        "data": {
+          "battery": "Akku"
+        }
+      },
+      "energy_dashboard_meters": {
+        "title": "Zähler im Energie-Dashboard ersetzen",
+        "description": "Das Energie-Dashboard kann die Werte von **{name}** statt der bisherigen Zähler zeigen, auch für die Vergangenheit. Der Solarertrag bleibt gleich. Der Hausverbrauch ändert sich nur um den Unterschied zwischen den Messpunkten.\n\nDie bisherigen Zähler werden gemerkt und lassen sich hier wieder einsetzen.",
+        "data": {
+          "choice": "Zähler"
+        }
+      }
+    },
+    "abort": {
+      "not_loaded": "Die Anlage ist noch nicht geladen. Später noch einmal versuchen.",
+      "view_added": "Die Ansicht wurde hinzugefügt: [Ansicht öffnen]({path})",
+      "no_dashboard": "Kein passendes Dashboard gefunden. Unter **Einstellungen → Dashboards** ein neues anlegen und es dann noch einmal versuchen.",
+      "no_dashboard_battery": "Das Energie-Dashboard enthält keinen Akku, dessen Zähler ersetzt werden können. Beim Hinzufügen eines Akkus stehen dort die Statistiken dieser Integration zur Auswahl.",
+      "already_used": "Das Energie-Dashboard verwendet die Werte dieses Akkus bereits.",
+      "nothing_changed": "Am Energie-Dashboard wurde nichts geändert.",
+      "dashboard_updated": "Das Energie-Dashboard verwendet jetzt die ausgewählten Zähler."
+    },
+    "error": {
+      "no_statistic": "Dafür gibt es keine Langzeitstatistik. Neue Sensoren bekommen sie nach etwa einer Stunde.",
+      "not_energy": "Hier passt nur Energie oder Leistung, zum Beispiel in kWh oder W.",
+      "no_prices": "Mindestens einen Preis eintragen."
+    }
+  },
+  "selector": {
+    "source": {
+      "options": {
+        "energy_dashboard": "Aus dem Energie-Dashboard",
+        "manual": "Selbst auswählen"
+      }
+    },
+    "price_source": {
+      "options": {
+        "energy_dashboard": "Aus dem Energie-Dashboard",
+        "list": "Eigene Preisliste"
+      }
+    },
+    "prices": {
+      "fields": {
+        "from": {
+          "name": "Gültig ab"
+        },
+        "import": {
+          "name": "Strompreis"
+        },
+        "export": {
+          "name": "Einspeisevergütung"
+        }
+      }
+    },
+    "period": {
+      "options": {
+        "total": "Gesamt",
+        "today": "Heute",
+        "month_to_date": "Dieser Monat",
+        "last_month": "Letzter Monat",
+        "year_to_date": "Dieses Jahr",
+        "last_year": "Letztes Jahr"
+      }
+    },
+    "group": {
+      "options": {
+        "solar": "Ersparnis der Anlage und Anteil der Solaranlage",
+        "ratios": "Autarkie und Eigenverbrauch, mit und ohne Akku"
+      }
+    },
+    "topology": {
+      "options": {
+        "ac": "AC-gekoppelt, zum Beispiel an einer Steckdose",
+        "dc": "DC-gekoppelt, zwischen Solarmodulen und Wechselrichter",
+        "hybrid": "Hybridgerät mit eigenem Solareingang"
+      }
+    },
+    "meters": {
+      "options": {
+        "separate": "Getrennt für Laden und Entladen",
+        "signed": "Eine Leistung, die ihr Vorzeichen wechselt"
+      }
+    },
+    "power_sign": {
+      "options": {
+        "charging": "Laden",
+        "discharging": "Entladen"
+      }
+    },
+    "level": {
+      "options": {
+        "connection": "Anschluss, mit Verlusten des Wechselrichters",
+        "battery": "Batterie, ohne Wandlerverluste"
+      }
+    },
+    "measured": {
+      "options": {
+        "connection": "Werte am Anschluss",
+        "battery": "Batteriewerte, ohne Wandlerverluste"
+      }
+    },
+    "kind": {
+      "options": {
+        "purchase": "Kauf",
+        "sale": "Verkauf",
+        "subsidy": "Förderung",
+        "maintenance": "Wartung",
+        "repair": "Reparatur",
+        "disposal": "Entsorgung",
+        "earlier_savings": "Ersparnis vor Beginn der Daten"
+      }
+    },
+    "component": {
+      "options": {
+        "panel": "Solarmodul",
+        "inverter": "Wechselrichter",
+        "solar_accessory": "Zubehör Solar",
+        "battery": "Akku",
+        "battery_accessory": "Zubehör Akku"
+      }
+    },
+    "dashboard_choice": {
+      "options": {
+        "keep": "Nichts ändern",
+        "replace": "Ersetzen: [charge] und [discharge]",
+        "restore": "Wieder einsetzen: [charge] und [discharge]"
+      }
+    },
+    "statistic": {
+      "options": {
+        "charged": "Geladen",
+        "discharged": "Abgegeben",
+        "loss": "Verlust",
+        "efficiency": "Wirkungsgrad",
+        "savings": "Ersparnis"
+      }
+    },
+    "example": {
+      "options": {
+        "last_month": "Letzter Monat",
+        "last_30_days": "Letzte 30 Tage",
+        "total": "Gesamt"
+      }
+    },
+    "meter": {
+      "options": {
+        "charge": "Laden",
+        "charge_before": "Laden, früher",
+        "discharge": "Entladen",
+        "discharge_before": "Entladen, früher",
+        "power": "Laden und Entladen",
+        "solar_input": "Solareingang",
+        "soc": "Ladezustand"
+      }
+    },
+    "meter_kind": {
+      "options": {
+        "energy": "Zähler",
+        "power": "Leistung",
+        "level": "Messwert"
+      }
+    },
+    "note": {
+      "options": {
+        "fine": "Die Werte sind plausibel.",
+        "no_data": "Für diesen Zeitraum gibt es keine gemeinsamen Daten der Zähler.",
+        "swapped": "**Es kommt mehr heraus, als hineingeht.** Vielleicht sind Laden und Entladen vertauscht, oder ein Zähler misst etwas anderes.",
+        "too_good": "**Der Wirkungsgrad ist für Werte am Anschluss sehr hoch.** Vielleicht sind es Batteriewerte, dann fehlen die Verluste des Wechselrichters.",
+        "battery_level": "**Batteriewerte enthalten keine Wandlerverluste.** Die echte Ersparnis ist kleiner. Wenn es Zähler am Anschluss gibt, besser diese auswählen.",
+        "no_grid": "Zähler für Solar, Netzbezug oder Einspeisung fehlen. Die Rechnung nimmt deshalb an, dass nur Solarüberschuss geladen und alles im Haus verbraucht wird.",
+        "no_price": "Im Energie-Dashboard fehlt der Strompreis. Ohne ihn gibt es keine Geldwerte."
+      }
+    },
+    "default_name": {
+      "options": {
+        "installation": "Solaranlage",
+        "battery": "Akku"
+      }
+    },
+    "view": {
+      "options": {
+        "history": "Verlauf",
+        "energy_per_month": "Energie je Monat",
+        "savings_per_month": "Ersparnis je Monat",
+        "cycles": "Vollzyklen",
+        "progress": "Fortschritt",
+        "self_sufficiency": "Autarkie",
+        "self_consumption": "Eigenverbrauch",
+        "with_battery": "Mit Akku",
+        "without_battery": "Ohne Akku"
+      }
+    },
+    "scope": {
+      "options": {
+        "total": "Amortisation",
+        "solar": "Amortisation Solar",
+        "battery": "Amortisation Akku"
+      }
+    },
+    "investment": {
+      "options": {
+        "payback": "Datum",
+        "invested": "Investition",
+        "saved": "Gespart",
+        "remaining": "Restbetrag",
+        "balance": "Bilanz"
+      }
+    }
+  },
+  "services": {
+    "simulate": {
+      "name": "Was wäre wenn",
+      "description": "Rechnet das letzte Jahr mit einer anderen Kapazität oder anderen Preisen nach.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Anlage",
+          "description": "Anlage, für die gerechnet wird."
+        },
+        "capacity": {
+          "name": "Kapazität",
+          "description": "Nutzbare Kapazität aller Akkus zusammen. Ohne Angabe bleibt sie gleich."
+        },
+        "buy_price": {
+          "name": "Strompreis",
+          "description": "Preis je kWh. Ohne Angabe gelten die echten Preise."
+        },
+        "sell_price": {
+          "name": "Einspeisevergütung",
+          "description": "Vergütung je kWh. Ohne Angabe gelten die echten Vergütungen."
+        },
+        "sale_value": {
+          "name": "Verkaufspreis",
+          "description": "Zeigt, was nach einem Verkauf aller Akkus heute übrig bliebe. Braucht einen Kauf als Buchung."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "recorder_not_ready": {
+      "message": "Der Recorder aktualisiert gerade seine Datenbank. Die Einrichtung läuft danach weiter."
+    },
+    "source_missing": {
+      "message": "Keine Langzeitstatistik gefunden für: {statistic_ids}"
+    },
+    "price_unavailable": {
+      "message": "Der Preis {entity_id} ist nicht verfügbar, und es gibt keine früheren Preise."
+    },
+    "entry_not_loaded": {
+      "message": "Diese Anlage ist nicht geladen."
+    },
+    "simulation_needs_meters": {
+      "message": "Dafür werden Zähler für Solar, Netzbezug und Einspeisung, ein Strompreis und Daten eines Akkus gebraucht."
+    },
+    "simulation_needs_capacity": {
+      "message": "Dafür muss bei jedem Akku die Kapazität eingetragen sein."
+    },
+    "sale_needs_purchase": {
+      "message": "Dafür muss der Kauf des Akkus als Buchung eingetragen sein."
+    }
+  },
+  "issues": {
+    "source_missing": {
+      "title": "Zähler von {name} fehlen",
+      "description": "Dafür gibt es keine Langzeitstatistik mehr: `{statistic_ids}`\n\nNach einem Gerätewechsel die Integration öffnen und bei **{name}** die neuen Zähler auswählen. Der bisherige Zähler kann als früherer Zähler bleiben, solange seine Statistik existiert."
+    },
+    "implausible_values": {
+      "title": "{name} gibt mehr ab, als geladen wurde",
+      "description": "Insgesamt wurden {charged} kWh geladen, aber {discharged} kWh abgegeben. Das ist nicht möglich.\n\nVielleicht sind Laden und Entladen vertauscht, oder ein Zähler misst etwas anderes. Die Integration öffnen und bei **{name}** die Zähler prüfen."
+    },
+    "efficiency_drop": {
+      "title": "Der Wirkungsgrad von {name} ist gefallen",
+      "description": "In den letzten 30 Tagen waren es {efficiency} %, im Durchschnitt sonst {average} %.\n\nMögliche Gründe sind Kälte, ein Defekt oder ein Zähler, der nicht alles misst."
+    },
+    "not_worthwhile": {
+      "title": "{name} kostet gerade Geld",
+      "description": "In den letzten 30 Tagen hat der Akku {cost} mehr gekostet als gespart, bei einem Wirkungsgrad von {efficiency} %.\n\nDas passiert vor allem im Winter: Es gibt wenig Überschuss, aber das Gerät verbraucht weiter Strom. Dann kann es sich lohnen, den Akku auszuschalten, wenn der Hersteller das erlaubt."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery_balance": {
+        "name": "Bilanz, Akku"
+      },
+      "battery_invested": {
+        "name": "Nettoinvestition, Akku"
+      },
+      "battery_payback": {
+        "name": "Amortisationsdatum, Akku",
+        "state_attributes": {
+          "measured_months": {
+            "name": "Gemessene Monate"
+          },
+          "reason": {
+            "name": "Grund",
+            "state": {
+              "paid_back": "Bereits amortisiert",
+              "not_enough_data": "Noch nicht genug Daten",
+              "no_savings": "Keine Ersparnis",
+              "too_long": "Mehr als 40 Jahre"
+            }
+          }
+        }
+      },
+      "battery_progress": {
+        "name": "Amortisation, Akku"
+      },
+      "battery_remaining": {
+        "name": "Restbetrag, Akku"
+      },
+      "battery_saved": {
+        "name": "Bisher gespart, Akku"
+      },
+      "buy_price": {
+        "name": "Strompreis"
+      },
+      "charged_last_month": {
+        "name": "Geladen letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "charged_last_year": {
+        "name": "Geladen letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "charged_month_to_date": {
+        "name": "Geladen diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "charged_today": {
+        "name": "Geladen heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "charged_total": {
+        "name": "Geladen gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "charged_year_to_date": {
+        "name": "Geladen dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "cost_per_stored_kwh": {
+        "name": "Kosten je gespeicherter kWh"
+      },
+      "cycles": {
+        "name": "Vollzyklen",
+        "unit_of_measurement": "Zyklen"
+      },
+      "discharged_last_month": {
+        "name": "Abgegeben letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "discharged_last_year": {
+        "name": "Abgegeben letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "discharged_month_to_date": {
+        "name": "Abgegeben diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "discharged_today": {
+        "name": "Abgegeben heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "discharged_total": {
+        "name": "Abgegeben gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "discharged_year_to_date": {
+        "name": "Abgegeben dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "efficiency_last_month": {
+        "name": "Wirkungsgrad letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "efficiency_last_year": {
+        "name": "Wirkungsgrad letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "efficiency_month_to_date": {
+        "name": "Wirkungsgrad diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "efficiency_today": {
+        "name": "Wirkungsgrad heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "efficiency_total": {
+        "name": "Wirkungsgrad gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "months": {
+            "name": "Monate"
+          }
+        }
+      },
+      "efficiency_year_to_date": {
+        "name": "Wirkungsgrad dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "loss_last_month": {
+        "name": "Verlust letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "stored_change": {
+            "name": "Änderung des Speicherinhalts"
+          },
+          "includes_inverter_losses": {
+            "name": "Mit Wandlerverlusten"
+          }
+        }
+      },
+      "loss_last_year": {
+        "name": "Verlust letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "stored_change": {
+            "name": "Änderung des Speicherinhalts"
+          },
+          "includes_inverter_losses": {
+            "name": "Mit Wandlerverlusten"
+          }
+        }
+      },
+      "loss_month_to_date": {
+        "name": "Verlust diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "stored_change": {
+            "name": "Änderung des Speicherinhalts"
+          },
+          "includes_inverter_losses": {
+            "name": "Mit Wandlerverlusten"
+          }
+        }
+      },
+      "loss_today": {
+        "name": "Verlust heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "stored_change": {
+            "name": "Änderung des Speicherinhalts"
+          },
+          "includes_inverter_losses": {
+            "name": "Mit Wandlerverlusten"
+          }
+        }
+      },
+      "loss_total": {
+        "name": "Verlust gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "stored_change": {
+            "name": "Änderung des Speicherinhalts"
+          },
+          "includes_inverter_losses": {
+            "name": "Mit Wandlerverlusten"
+          }
+        }
+      },
+      "loss_year_to_date": {
+        "name": "Verlust dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "stored_change": {
+            "name": "Änderung des Speicherinhalts"
+          },
+          "includes_inverter_losses": {
+            "name": "Mit Wandlerverlusten"
+          }
+        }
+      },
+      "minimum_efficiency": {
+        "name": "Mindestwirkungsgrad für eine Ersparnis"
+      },
+      "savings_last_month": {
+        "name": "Ersparnis letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "charged_from_grid": {
+            "name": "Aus dem Netz geladen"
+          },
+          "discharged_to_grid": {
+            "name": "Ins Netz entladen"
+          }
+        }
+      },
+      "savings_last_year": {
+        "name": "Ersparnis letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "charged_from_grid": {
+            "name": "Aus dem Netz geladen"
+          },
+          "discharged_to_grid": {
+            "name": "Ins Netz entladen"
+          }
+        }
+      },
+      "savings_month_to_date": {
+        "name": "Ersparnis diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "charged_from_grid": {
+            "name": "Aus dem Netz geladen"
+          },
+          "discharged_to_grid": {
+            "name": "Ins Netz entladen"
+          }
+        }
+      },
+      "savings_today": {
+        "name": "Ersparnis heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "charged_from_grid": {
+            "name": "Aus dem Netz geladen"
+          },
+          "discharged_to_grid": {
+            "name": "Ins Netz entladen"
+          }
+        }
+      },
+      "savings_total": {
+        "name": "Ersparnis gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "charged_from_grid": {
+            "name": "Aus dem Netz geladen"
+          },
+          "discharged_to_grid": {
+            "name": "Ins Netz entladen"
+          }
+        }
+      },
+      "savings_year_to_date": {
+        "name": "Ersparnis dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          },
+          "charged_from_grid": {
+            "name": "Aus dem Netz geladen"
+          },
+          "discharged_to_grid": {
+            "name": "Ins Netz entladen"
+          }
+        }
+      },
+      "self_consumption_last_month": {
+        "name": "Eigenverbrauch letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_last_year": {
+        "name": "Eigenverbrauch letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_month_to_date": {
+        "name": "Eigenverbrauch diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_today": {
+        "name": "Eigenverbrauch heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_total": {
+        "name": "Eigenverbrauch gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_without_last_month": {
+        "name": "Eigenverbrauch ohne Akku letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_without_last_year": {
+        "name": "Eigenverbrauch ohne Akku letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_without_month_to_date": {
+        "name": "Eigenverbrauch ohne Akku diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_without_today": {
+        "name": "Eigenverbrauch ohne Akku heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_without_total": {
+        "name": "Eigenverbrauch ohne Akku gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_without_year_to_date": {
+        "name": "Eigenverbrauch ohne Akku dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_consumption_year_to_date": {
+        "name": "Eigenverbrauch dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_last_month": {
+        "name": "Autarkie letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_last_year": {
+        "name": "Autarkie letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_month_to_date": {
+        "name": "Autarkie diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_today": {
+        "name": "Autarkie heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_total": {
+        "name": "Autarkie gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_without_last_month": {
+        "name": "Autarkie ohne Akku letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_without_last_year": {
+        "name": "Autarkie ohne Akku letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_without_month_to_date": {
+        "name": "Autarkie ohne Akku diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_without_today": {
+        "name": "Autarkie ohne Akku heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_without_total": {
+        "name": "Autarkie ohne Akku gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_without_year_to_date": {
+        "name": "Autarkie ohne Akku dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "self_sufficiency_year_to_date": {
+        "name": "Autarkie dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "sell_price": {
+        "name": "Einspeisevergütung"
+      },
+      "solar_balance": {
+        "name": "Bilanz, Solar"
+      },
+      "solar_invested": {
+        "name": "Nettoinvestition, Solar"
+      },
+      "solar_payback": {
+        "name": "Amortisationsdatum, Solar",
+        "state_attributes": {
+          "measured_months": {
+            "name": "Gemessene Monate"
+          },
+          "reason": {
+            "name": "Grund",
+            "state": {
+              "paid_back": "Bereits amortisiert",
+              "not_enough_data": "Noch nicht genug Daten",
+              "no_savings": "Keine Ersparnis",
+              "too_long": "Mehr als 40 Jahre"
+            }
+          }
+        }
+      },
+      "solar_progress": {
+        "name": "Amortisation, Solar"
+      },
+      "solar_remaining": {
+        "name": "Restbetrag, Solar"
+      },
+      "solar_saved": {
+        "name": "Bisher gespart, Solar"
+      },
+      "solar_savings_last_month": {
+        "name": "Solarersparnis letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "solar_savings_last_year": {
+        "name": "Solarersparnis letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "solar_savings_month_to_date": {
+        "name": "Solarersparnis diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "solar_savings_today": {
+        "name": "Solarersparnis heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "solar_savings_total": {
+        "name": "Solarersparnis gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "solar_savings_year_to_date": {
+        "name": "Solarersparnis dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "standby_power": {
+        "name": "Leistung im Stillstand"
+      },
+      "total_balance": {
+        "name": "Bilanz"
+      },
+      "total_invested": {
+        "name": "Nettoinvestition"
+      },
+      "total_payback": {
+        "name": "Amortisationsdatum",
+        "state_attributes": {
+          "measured_months": {
+            "name": "Gemessene Monate"
+          },
+          "reason": {
+            "name": "Grund",
+            "state": {
+              "paid_back": "Bereits amortisiert",
+              "not_enough_data": "Noch nicht genug Daten",
+              "no_savings": "Keine Ersparnis",
+              "too_long": "Mehr als 40 Jahre"
+            }
+          }
+        }
+      },
+      "total_progress": {
+        "name": "Amortisation"
+      },
+      "total_remaining": {
+        "name": "Restbetrag"
+      },
+      "total_saved": {
+        "name": "Bisher gespart"
+      },
+      "total_savings_last_month": {
+        "name": "Ersparnis letzten Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "total_savings_last_year": {
+        "name": "Ersparnis letztes Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "total_savings_month_to_date": {
+        "name": "Ersparnis diesen Monat",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "total_savings_today": {
+        "name": "Ersparnis heute",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "total_savings_total": {
+        "name": "Ersparnis gesamt",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      },
+      "total_savings_year_to_date": {
+        "name": "Ersparnis dieses Jahr",
+        "state_attributes": {
+          "data_since": {
+            "name": "Daten seit"
+          },
+          "data_complete": {
+            "name": "Zeitraum vollständig"
+          }
+        }
+      }
+    }
+  }
+}
