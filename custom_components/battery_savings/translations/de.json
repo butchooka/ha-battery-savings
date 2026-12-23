@@ -396,6 +396,7 @@
         "swapped": "**Es kommt mehr heraus, als hineingeht.** Vielleicht sind Laden und Entladen vertauscht, oder ein Zähler misst etwas anderes.",
         "too_good": "**Der Wirkungsgrad ist für Werte am Anschluss sehr hoch.** Vielleicht sind es Batteriewerte, dann fehlen die Verluste des Wechselrichters.",
         "battery_level": "**Batteriewerte enthalten keine Wandlerverluste.** Die echte Ersparnis ist kleiner. Wenn es Zähler am Anschluss gibt, besser diese auswählen.",
+        "other_meters": "**Dasselbe Gerät misst auch am Anschluss.** Für die Ersparnis sind diese Werte besser:[meters]",
         "no_grid": "Zähler für Solar, Netzbezug oder Einspeisung fehlen. Die Rechnung nimmt deshalb an, dass nur Solarüberschuss geladen und alles im Haus verbraucht wird.",
         "no_price": "Im Energie-Dashboard fehlt der Strompreis. Ohne ihn gibt es keine Geldwerte."
       }
@@ -495,6 +496,10 @@
     "implausible_values": {
       "title": "{name} gibt mehr ab, als geladen wurde",
       "description": "Insgesamt wurden {charged} kWh geladen, aber {discharged} kWh abgegeben. Das ist nicht möglich.\n\nVielleicht sind Laden und Entladen vertauscht, oder ein Zähler misst etwas anderes. Die Integration öffnen und bei **{name}** die Zähler prüfen."
+    },
+    "check_level": {
+      "title": "Messpunkt von {name} prüfen",
+      "description": "Als Messpunkt ist **Anschluss** eingestellt. Dasselbe Gerät hat aber eigene Messwerte dafür, die nicht ausgewählt sind:\n\n{meters}\n\nMessen die ausgewählten Zähler nur die Zellen, fehlen die Verluste des Wechselrichters, und die Ersparnis wirkt zu hoch. Die Integration öffnen und bei **{name}** diese Messwerte auswählen. Sind die bisherigen Zähler richtig, kann dieser Hinweis ignoriert werden."
     },
     "efficiency_drop": {
       "title": "Der Wirkungsgrad von {name} ist gefallen",

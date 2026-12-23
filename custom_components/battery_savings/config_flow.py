@@ -28,6 +28,7 @@ from homeassistant.helpers.selector import (
 )
 from homeassistant.util import slugify
 
+from .connection import find_connection, only_known
 from .const import (
     CONF_AMOUNT,
     CONF_CAPACITY,
@@ -219,15 +220,24 @@ class BatterySavingsConfigFlow(ConfigFlow, domain=DOMAIN):
 
 
 async def suggest_battery(hass: HomeAssistant, used: set[str]) -> dict[str, Any]:
-    """Return the first battery of the energy dashboard which is not set up yet."""
+    """Return the first battery of the energy dashboard which is not set up yet.
+
+    If its device also measures at the connection, these values are the better choice.
+    """
     dashboard = await async_read_dashboard(hass)
     texts = await Texts.async_create(hass)
     suggestion: dict[str, Any] = {CONF_TITLE: texts.option("default_name", "battery")}
     for battery in dashboard.batteries:
-        if battery.charge in used or battery.charge.startswith(f"{DOMAIN}:"):
+        better = find_connection(hass, (battery.charge, battery.discharge))
+        better = only_known(better, await async_describe(hass, better.values()))
+        if battery.charge.startswith(f"{DOMAIN}:") or used & {
+            battery.charge,
+            *better.values(),
+        }:
             continue
         suggestion[CONF_CHARGE] = battery.charge
         suggestion[CONF_DISCHARGE] = battery.discharge
+        suggestion.update(better)
         if battery.name:
             suggestion[CONF_TITLE] = battery.name
         if battery.soc:

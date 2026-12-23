@@ -135,6 +135,72 @@ def test_charging_from_the_grid() -> None:
     )
 
 
+def test_import_in_a_sunny_hour() -> None:
+    """Test a kettle at noon: the battery was still charged with surplus."""
+    battery = meters(daily(h12=0.3), daily(h20=0.2))
+    installation = site(daily(h12=0.6), daily(h12=0.2), daily(h12=0.1))
+    calculation = calculate({"a": (BatterySpec("a"), battery)}, installation)
+    result = calculation.battery("a", JUNE)
+    assert result.from_grid == 0
+    assert result.savings == pytest.approx(30 * (0.2 * 0.30 - 0.3 * 0.08))
+    # Without the battery, the 0.3 kWh would have been exported as well.
+    house = calculation.site(JUNE)
+    assert house.self_consumption_without == pytest.approx(0.2 / 0.6 * 100)
+
+
+def test_more_charged_than_the_sun_delivers() -> None:
+    """Test a battery which is charged on purpose while there is little sun."""
+    battery = meters(daily(h12=1.0), daily(h20=0.8))
+    # The house needs 0.5 kWh and takes the solar power first.
+    installation = site(daily(h12=0.3), daily(h12=1.2), 0.0)
+    result = calculate({"a": (BatterySpec("a"), battery)}, installation).battery(
+        "a", JUNE
+    )
+    assert result.from_grid == pytest.approx(30)
+
+    # At least the part which the panels cannot have delivered
+    installation = site(daily(h12=0.3), daily(h12=0.9), daily(h12=0.3))
+    result = calculate({"a": (BatterySpec("a"), battery)}, installation).battery(
+        "a", JUNE
+    )
+    assert result.from_grid == pytest.approx(21)
+
+
+def test_export_at_night_comes_from_the_battery() -> None:
+    """Test a fixed power: too much in one half of the hour, too little in the other."""
+    battery = meters(daily(h12=0.3), daily(h2=0.1))
+    installation = site(daily(h12=0.6), daily(h2=0.16), daily(h2=0.03))
+    result = calculate({"a": (BatterySpec("a"), battery)}, installation).battery(
+        "a", JUNE
+    )
+    assert result.to_grid == pytest.approx(0.9)
+
+
+def test_dc_battery_is_never_charged_from_the_grid() -> None:
+    """Test import while a battery between the panels and the inverter is charged."""
+    spec = BatterySpec("a", Topology.DC, inverter=0.95, solar_after=True)
+    battery = meters(daily(h12=1.0), daily(h20=0.9))
+    # The solar meter only sees what the battery leaves over.
+    installation = site(daily(h12=0.1, h20=0.855), daily(h12=0.7), 0.0)
+    result = calculate({"a": (spec, battery)}, installation).battery("a", JUNE)
+    assert result.from_grid == 0
+    assert result.savings == pytest.approx(30 * (0.855 * 0.30 - 0.95 * 0.08))
+
+
+def test_hybrid_device_in_the_sun() -> None:
+    """Test that its own surplus never counts as grid energy, only its AC input."""
+    spec = BatterySpec("a", Topology.HYBRID, inverter=1.0)
+    battery = BatteryMeters(
+        charge=column(START, END, daily(h12=0.2)),
+        solar_input=column(START, END, daily(h12=1.0)),
+        discharge=column(START, END, daily(h20=0.9)),
+    )
+    installation = site(daily(h12=1.0), daily(h12=0.7), 0.0)
+    result = calculate({"a": (spec, battery)}, installation).battery("a", JUNE)
+    assert result.charged == pytest.approx(36)
+    assert result.from_grid == pytest.approx(6)
+
+
 def test_discharging_into_the_grid() -> None:
     """Test a battery which delivers more than the house needs."""
     battery = meters(daily(h12=1.0), daily(h20=0.8))

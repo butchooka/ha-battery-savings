@@ -56,7 +56,7 @@ Many batteries report two different values:
 | **Connection:** the plug, or AC input and AC output | All losses, also those of the inverter and the device itself |
 | **Battery:** into and out of the cells | Only the losses of the cells |
 
-**The connection is what counts for the savings.** Values of the battery also work, but the result is then too good. The setup and the device page point that out.
+**The connection is what counts for the savings.** Values of the battery also work, but the result is then too good. If the same device also measures at the connection, the setup suggests these values. For a battery which is already set up, there is a message in **Settings** > **System** > **Repairs**.
 
 ### Battery
 
@@ -108,6 +108,8 @@ For every hour:
 
 An example without charging from the grid: 45 kWh were charged and 30 kWh discharged into the house, with 0.30 and 0.08 per kWh. The loss is 15 kWh, the efficiency 67 %, and the savings are 30 × 0.30 − 45 × 0.08 = 5.40.
 
+**Solar or grid:** if the panels delivered at least as much in an hour as was charged, it counts as solar surplus. Import in the same hour is then caused by a cloud or a kettle, not by the battery. In all other hours, the grid meters show how much was charged from the grid.
+
 Storing solar power saves money as long as the efficiency is higher than compensation ÷ price. That value is available as a sensor.
 
 ### Energy dashboard
@@ -139,7 +141,7 @@ The forecast uses the savings of the last twelve months, month by month. So a ba
 ## Known limitations
 
 - The calculation assumes that stored solar surplus would have been fed into the grid and paid for.
-- Charging and discharging are compared with the grid meters per hour. Shorter changes within an hour are not visible.
+- The calculation uses hourly values, shorter changes are not visible. If you charge the battery from the grid on purpose while there is a lot of sun, it therefore counts as solar surplus.
 - Without meters for solar, grid import, and grid export, the calculation assumes charging from surplus and discharging into the house. There are no values for the whole installation then.
 - For DC-coupled and hybrid devices, the efficiency of the inverter is a fixed number.
 - The current hour is not included. Corrected statistics show up after the next night, or when you reload the entry.

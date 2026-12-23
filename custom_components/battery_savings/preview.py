@@ -8,6 +8,7 @@ from homeassistant.const import PERCENTAGE, EntityStateAttribute, UnitOfEnergy
 from homeassistant.core import HomeAssistant
 from homeassistant.util import dt as dt_util
 
+from .connection import describe, find_connection
 from .const import Level, Period, Topology
 from .data import Installation, PriceUnavailableError
 from .engine import Calculation, Figures
@@ -16,8 +17,8 @@ from .reader import Role
 from .settings import BatterySettings, InstallationSettings
 from .texts import Texts
 
-# At the plug, even very good devices lose more than this in percent.
-_TOO_GOOD = 92
+# At the connection, even good devices rarely reach more than this in percent.
+_TOO_GOOD = 85
 
 
 async def async_battery_preview(
@@ -43,6 +44,11 @@ async def async_battery_preview(
     columns = {"total": total}
     if period != "total":
         columns = {period: calculation.battery(battery.key, span), **columns}
+    better: dict[str, str] = {}
+    if battery.topology is not Topology.DC:
+        better = find_connection(
+            hass, (battery.charge, battery.discharge, battery.power)
+        )
     price_unit = f"{hass.config.currency}/{UnitOfEnergy.KILO_WATT_HOUR}"
     buy, sell = installation.buy, installation.sell
     return {
@@ -62,8 +68,11 @@ async def async_battery_preview(
             dt_util.as_local(dt_util.utc_from_timestamp(total.since)).date()
         ),
         "notes": "\n".join(
-            f"- {texts.option('note', note)}"
-            for note in _notes(installation, battery, total)
+            f"- {texts.option('note', note, meters=meters)}"
+            for meters in (
+                "".join(f"\n    - {row}" for row in describe(hass, better, texts)),
+            )
+            for note in _notes(installation, battery, total, has_better=bool(better))
         ),
     }
 
@@ -153,7 +162,11 @@ def _current(hass: HomeAssistant, entity_id: str, texts: Texts) -> str:
 
 
 def _notes(
-    installation: Installation, battery: BatterySettings, figures: Figures
+    installation: Installation,
+    battery: BatterySettings,
+    figures: Figures,
+    *,
+    has_better: bool,
 ) -> list[str]:
     """Return everything the user should check before saving."""
     notes = []
@@ -166,6 +179,8 @@ def _notes(
         notes.append("too_good")
     if battery.topology is Topology.AC and battery.level is Level.BATTERY:
         notes.append("battery_level")
+    if has_better:
+        notes.append("other_meters")
     if not installation.sources.complete:
         notes.append("no_grid")
     if not installation.sources.buy and not installation.settings.price_list:

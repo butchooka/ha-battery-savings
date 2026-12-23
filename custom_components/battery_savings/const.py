@@ -157,5 +157,6 @@ DEFAULT_INVERTER_EFFICIENCY: Final = 96
 
 ISSUE_SOURCE_MISSING: Final = "source_missing"
 ISSUE_IMPLAUSIBLE: Final = "implausible_values"
+ISSUE_CHECK_LEVEL: Final = "check_level"
 ISSUE_EFFICIENCY_DROP: Final = "efficiency_drop"
 ISSUE_NOT_WORTHWHILE: Final = "not_worthwhile"

@@ -52,7 +52,7 @@ def test_net_investment() -> None:
         booking("1", date(2024, 6, 1), 600),
         booking("2", date(2024, 7, 1), 100, kind=Kind.SUBSIDY),
         booking("3", date(2026, 4, 1), 500, component=Component.BATTERY),
-        booking("4", date(2026, 6, 28), 400, refers_to="1"),
+        booking("4", date(2026, 6, 1), 400, refers_to="1"),
         booking("5", date(2026, 7, 5), 150, kind=Kind.SALE, refers_to="1"),
         booking("6", date(2026, 8, 1), 20, kind=Kind.REPAIR),
         booking("7", date(2024, 6, 1), 230, kind=Kind.EARLIER_SAVINGS),

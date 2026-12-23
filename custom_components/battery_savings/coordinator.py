@@ -115,7 +115,8 @@ class BatterySavingsCoordinator(DataUpdateCoordinator[Results]):
             ) from err
         self._loaded = today
         self._start_publishing()
-        async_check(self.hass, self.config_entry, self.settings, results)
+        texts = await Texts.async_create(self.hass)
+        async_check(self.hass, self.config_entry, self.settings, results, texts)
         return results
 
     @callback

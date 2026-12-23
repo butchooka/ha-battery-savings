@@ -56,7 +56,7 @@ Viele Akkus melden zwei verschiedene Werte:
 | **Anschluss:** Steckdose oder AC-Eingang und AC-Ausgang | Alle Verluste, auch die des Wechselrichters und des Geräts selbst |
 | **Batterie:** in die Zellen und aus den Zellen | Nur die Verluste der Zellen |
 
-**Für die Ersparnis zählt der Anschluss.** Batteriewerte funktionieren auch, das Ergebnis ist dann aber zu gut. Einrichtung und Geräteseite weisen darauf hin.
+**Für die Ersparnis zählt der Anschluss.** Batteriewerte funktionieren auch, das Ergebnis ist dann aber zu gut. Misst dasselbe Gerät auch am Anschluss, schlägt die Einrichtung diese Werte vor. Bei einem schon eingerichteten Akku erscheint ein Hinweis unter **Einstellungen** > **System** > **Reparaturen**.
 
 ### Akku
 
@@ -108,6 +108,8 @@ Für jede Stunde:
 
 Ein Beispiel ohne Laden aus dem Netz: 45 kWh wurden geladen und 30 kWh ins Haus abgegeben, bei 0,30 und 0,08 je kWh. Der Verlust beträgt 15 kWh, der Wirkungsgrad 67 % und die Ersparnis 30 × 0,30 − 45 × 0,08 = 5,40.
 
+**Solar oder Netz:** Haben die Module in einer Stunde mindestens so viel geliefert, wie geladen wurde, zählt die Ladung als Solarüberschuss. Netzbezug in derselben Stunde kommt dann von einer Wolke oder einem Wasserkocher, nicht vom Akku. In allen anderen Stunden zeigen die Netzzähler, wie viel aus dem Netz geladen wurde.
+
 Solarstrom zu speichern lohnt sich, solange der Wirkungsgrad höher ist als Vergütung ÷ Strompreis. Diesen Wert gibt es als Sensor.
 
 ### Energie-Dashboard
@@ -139,7 +141,7 @@ Die Prognose verwendet die Ersparnis der letzten zwölf Monate, Monat für Monat
 ## Bekannte Einschränkungen
 
 - Die Rechnung nimmt an, dass gespeicherter Solarüberschuss sonst eingespeist und vergütet worden wäre.
-- Laden und Entladen werden je Stunde mit den Netzzählern verglichen. Kürzere Wechsel innerhalb einer Stunde sind nicht sichtbar.
+- Gerechnet wird mit Stundenwerten, kürzere Wechsel sind nicht sichtbar. Wer den Akku bei viel Sonne absichtlich aus dem Netz lädt, sieht das deshalb als Solarüberschuss.
 - Ohne Zähler für Solar, Netzbezug und Einspeisung nimmt die Rechnung an, dass aus Überschuss geladen und ins Haus entladen wird. Werte für die ganze Anlage gibt es dann nicht.
 - Bei DC-gekoppelten und Hybridgeräten ist der Wirkungsgrad des Wechselrichters eine feste Zahl.
 - Die laufende Stunde ist nicht enthalten. Korrigierte Statistik erscheint nach der nächsten Nacht oder nach dem Neuladen des Eintrags.

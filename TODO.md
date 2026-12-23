@@ -18,6 +18,8 @@
 - Akkus vorschlagen, die im Energie-Dashboard je Richtung gemessen werden
 - Wirkungsgrad mit demselben Zeitraum im Vorjahr vergleichen statt mit dem Durchschnitt
 - Dynamische Tarife: gezieltes Laden aus dem Netz getrennt auswerten
+- Neue Stunden mit den 5-Minuten-Werten des Recorders genauer in Solar und Netz aufteilen
+- Unmögliche Sprünge eines Zählers erkennen, wie in `ha-period-compare`
 
 ## Offene Fragen
 

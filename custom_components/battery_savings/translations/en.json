@@ -396,6 +396,7 @@
         "swapped": "**More comes out than goes in.** Charging and discharging may be swapped, or a meter measures something else.",
         "too_good": "**The efficiency is very high for values at the connection.** They may be values of the battery, which do not contain the losses of the inverter.",
         "battery_level": "**Values of the battery do not contain inverter losses.** The real savings are lower. If there are meters at the connection, select those.",
+        "other_meters": "**The same device also measures at the connection.** These values are better for the savings:[meters]",
         "no_grid": "Meters for solar, grid import, or grid export are missing. The calculation therefore assumes that only solar surplus is charged, and that everything is used in the house.",
         "no_price": "The energy dashboard has no electricity price. Without it, there are no amounts of money."
       }
@@ -495,6 +496,10 @@
     "implausible_values": {
       "title": "{name} delivers more than it was charged with",
       "description": "In total, {charged} kWh were charged, but {discharged} kWh were discharged. That is not possible.\n\nCharging and discharging may be swapped, or a meter measures something else. Open the integration and check the meters of **{name}**."
+    },
+    "check_level": {
+      "title": "Check the measuring point of {name}",
+      "description": "The measuring point is set to **Connection**. But the same device has its own values for that, which are not selected:\n\n{meters}\n\nIf the selected meters only measure the cells, the losses of the inverter are missing, and the savings look too high. Open the integration and select these values for **{name}**. If the current meters are correct, you can ignore this message."
     },
     "efficiency_drop": {
       "title": "The efficiency of {name} has dropped",

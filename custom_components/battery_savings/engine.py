@@ -9,8 +9,8 @@ and the power from the battery would have been bought. So for every hour
 Losses need no extra term. They are the difference between what went in and what
 came out, and only what came out earns money.
 
-The grid meters tell where the energy came from and where it went. Everything here is
-measured in kWh on the side of the house, called AC below.
+The meters of the installation tell where the energy came from and where it went.
+Everything here is measured in kWh on the side of the house, called AC below.
 """
 
 from array import array
@@ -64,6 +64,17 @@ class SiteMeters:
     solar: Column | None = None
     grid_import: Column | None = None
     grid_export: Column | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class _Flow:
+    """What the house sees of a battery in one hour."""
+
+    spec: BatterySpec
+    charged: float
+    discharged: float
+    # The part of the charged energy which does not come from own panels
+    taken: float
 
 
 @dataclass(frozen=True, slots=True)
@@ -124,6 +135,36 @@ _MIN_CHARGE = 0.1
 def _number(value: float) -> float:
     """Return zero for a missing hour, and for the rare negative correction."""
     return value if value > 0 else 0.0
+
+
+def _grid_shares(
+    flows: Sequence[_Flow], bought: float, sold: float, sun: float | None
+) -> tuple[float, float]:
+    """Return what came from the grid, and what was delivered to it.
+
+    A cloud or a kettle causes import in the same hour in which the battery stores
+    surplus. Hourly values cannot show this. But batteries follow the meter at the grid,
+    so if the panels delivered at least as much as was charged, it was surplus.
+    """
+    charged = sum(flow.charged for flow in flows)
+    discharged = sum(flow.discharged for flow in flows)
+    taken = sum(flow.taken for flow in flows)
+    # Import (+) or export (-) as it would have been without the batteries
+    without = bought - sold + discharged - charged
+    from_grid = min(bought, taken, max(0.0, charged - max(0.0, -without)))
+    to_grid = min(sold, max(0.0, discharged - max(0.0, without)))
+    if sun is None:
+        return from_grid, to_grid
+    # A hybrid device stores its own surplus directly, and not with its AC input.
+    if taken <= sun and not any(
+        flow.taken for flow in flows if flow.spec.topology is Topology.HYBRID
+    ):
+        from_grid = 0.0
+    # What the panels cannot have delivered came from somewhere else.
+    return (
+        max(from_grid, min(bought, taken - sun)),
+        max(to_grid, min(discharged, sold - sun)),
+    )
 
 
 class Calculation:
@@ -191,6 +232,7 @@ class Calculation:
         solar = aligned(self._site.solar)
         grid_import = aligned(self._site.grid_import)
         grid_export = aligned(self._site.grid_export)
+        solar_first = self._first_of(self._site.solar)
         import_first = self._first_of(self._site.grid_import)
         export_first = self._first_of(self._site.grid_export)
         balance = self._balance_start()
@@ -210,30 +252,34 @@ class Calculation:
         for hour in range(count):
             start = first + hour * HOUR
             values: dict[str, float] = {}
-            flows: list[tuple[BatterySpec, float, float]] = []
+            flows: list[_Flow] = []
             for spec, since, charge, discharge, solar_input, soc in batteries:
                 if since is None or start < since:
                     continue
+                incoming = _number(charge[hour])
                 values.update(
                     self._battery_hour(
                         spec,
-                        _number(charge[hour]),
+                        incoming,
                         _number(discharge[hour]),
                         _number(solar_input[hour]),
                         soc[hour],
                     )
                 )
                 # The house only sees what is left behind the inverter.
-                factor = spec.inverter if spec.topology is Topology.DC else 1.0
+                is_dc = spec.topology is Topology.DC
+                factor = spec.inverter if is_dc else 1.0
                 flows.append(
-                    (
+                    _Flow(
                         spec,
-                        values[f"{spec.key}.charged"] * factor,
-                        values[f"{spec.key}.discharged"] * factor,
+                        charged=values[f"{spec.key}.charged"] * factor,
+                        discharged=values[f"{spec.key}.discharged"] * factor,
+                        taken=0.0 if is_dc else incoming,
                     )
                 )
-            charged = sum(flow[1] for flow in flows)
-            discharged = sum(flow[2] for flow in flows)
+            charged = sum(flow.charged for flow in flows)
+            discharged = sum(flow.discharged for flow in flows)
+            taken = sum(flow.taken for flow in flows)
 
             bought = sold = 0.0
             if grid_import is not None and start >= import_first:
@@ -241,40 +287,35 @@ class Calculation:
             if grid_export is not None and start >= export_first:
                 sold = _number(grid_export[hour])
 
-            # Import (+) or export (-) as it would have been without the batteries
-            without = bought - sold + discharged - charged
-            from_grid = min(bought, max(0.0, charged - max(0.0, -without)))
-            to_grid = min(sold, max(0.0, discharged - max(0.0, without)))
+            metered = _number(solar[hour]) if solar is not None else 0.0
+            # A solar meter behind a battery already contains its output.
+            behind = [flow for flow in flows if flow.spec.solar_after]
+            sun = None
+            if start >= solar_first:
+                sun = max(0.0, metered - sum(flow.discharged for flow in behind))
+            from_grid, to_grid = _grid_shares(flows, bought, sold, sun)
             price = buy[begin + hour]
             compensation = sell[begin + hour]
-            charge_cost = ((charged - from_grid) * compensation + from_grid * price) / (
-                charged or 1.0
-            )
-            discharge_value = (
-                (discharged - to_grid) * price + to_grid * compensation
-            ) / (discharged or 1.0)
-            savings = discharged * discharge_value - charged * charge_cost
-
-            for spec, battery_in, battery_out in flows:
-                values[f"{spec.key}.savings"] = (
-                    battery_out * discharge_value - battery_in * charge_cost
+            savings = 0.0
+            for flow in flows:
+                expensive = from_grid * flow.taken / taken if taken else 0.0
+                exported = to_grid * flow.discharged / discharged if discharged else 0.0
+                result = (
+                    (flow.discharged - exported) * price
+                    + exported * compensation
+                    - (flow.charged - expensive) * compensation
+                    - expensive * price
                 )
-                values[f"{spec.key}.from_grid"] = (
-                    from_grid * battery_in / charged if charged else 0.0
-                )
-                values[f"{spec.key}.to_grid"] = (
-                    to_grid * battery_out / discharged if discharged else 0.0
-                )
+                values[f"{flow.spec.key}.savings"] = result
+                values[f"{flow.spec.key}.from_grid"] = expensive
+                values[f"{flow.spec.key}.to_grid"] = exported
+                savings += result
             if flows:
                 values["battery_savings"] = savings
 
-            if solar is not None and start >= balance_first:
-                metered = _number(solar[hour])
-                # A solar meter behind a battery already contains its output.
-                before = sum(b_in - b_out for s, b_in, b_out in flows if s.solar_after)
-                beside = sum(
-                    b_out - b_in for s, b_in, b_out in flows if not s.solar_after
-                )
+            if start >= balance_first:
+                before = sum(flow.charged - flow.discharged for flow in behind)
+                beside = discharged - charged + before
                 consumption = metered + bought - sold + beside
                 total = consumption * price - bought * price + sold * compensation
                 values["production"] = metered + before
